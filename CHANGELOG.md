@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.17.1] - 2026-11-29
+
+### Fixed
+
+- `log-search`: bigquery-mcp's errors carry `retryable` only when it is true
+  (since bigquery-mcp moved onto nlink-jp/mcptool); an error without it is
+  not worth retrying as it stands. The reference said every error carried it.
+- `web-search`: Brave `research` is no longer "ignored on cancel" — the server
+  abandons the request, but a run Brave has received is billed all the same,
+  so cancelling still saves nothing. Keep `max_seconds` small.
+
 ## [0.17.0] - 2026-11-07
 
 ### Added
