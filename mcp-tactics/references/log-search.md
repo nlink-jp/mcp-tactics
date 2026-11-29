@@ -100,8 +100,9 @@ Ordering is the same shape — learn the data before writing SQL:
    verdict on the query, not a fault in your call or your runtime**: read
    `code` and `details`, narrow the query (filter on the partition column,
    fewer columns, aggregate — `LIMIT` does not reduce scanned bytes), or
-   report to the operator. Every error is `{code, message, retryable,
-   details}`; when `retryable` is true the server already retried once.
+   report to the operator. Every error is `{code, message, details}`, and
+   carries `retryable: true` when the server already retried once — an
+   error without it is not worth retrying as it stands.
 
 Results come back as column-keyed rows and stop at `max_rows` or the
 response byte budget with `truncated: true` and BigQuery's exact

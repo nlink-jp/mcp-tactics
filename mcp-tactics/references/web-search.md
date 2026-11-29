@@ -27,9 +27,10 @@ the Search tools, what rate budget is left.
   English (`language: "en"`).
 - **`altered` means Brave spell-corrected the query** and the results answer
   the altered form. Say so when you report them.
-- **`research` cannot be cancelled.** The server receives the MCP cancel
-  notification and ignores it because the upstream call has already been
-  dispatched and will be billed regardless. Keep `max_seconds` small.
+- **Cancelling `research` saves nothing.** The server abandons the request
+  on the MCP cancel notification, but a run Brave has already received is
+  billed all the same, and whether Brave stops it is not measured. Keep
+  `max_seconds` small.
 - **Brave's own defaults are US / English.** Set `country` and `search_lang`
   / `language` when the question is regional; the operator's config may
   already do so.
