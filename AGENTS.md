@@ -2,13 +2,13 @@
 
 ## Project summary
 
-Claude Code Skill: cross-cutting selection layer for nlink-jp's 28 MCP servers
+Claude Code Skill: cross-cutting selection layer for nlink-jp's 29 MCP servers
 and 2 proxies (ADR-003, amended by ADR-018 and ADR-027). Decision tables route an input
 artifact (IP, domain, URL, hash, MAC, pcap, log question, data file, …) to the
 right server in the right order, under a four-tier escalation doctrine ranked
 by who can observe the query: no external observer → third party → target
 contact via urlscan → target contact from our own IP (`chrome-pilot`,
-`web-fetch`).
+`web-fetch`) or account (`bucket-mcp` on a bucket that is not ours).
 Per-domain playbooks live under `mcp-tactics/references/`.
 
 ## Key commands
