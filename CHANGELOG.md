@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-16
+
+### Added
+
+- **`bucket-mcp`, the 29th server** — read-only S3 and GCS. Whose bucket it is
+  decides the tier: your own is tier 1; a bucket under investigation is tier 4,
+  because requests are signed and the owner's access log can name your account.
+  A new row in the decision table routes such a bucket to the URL row instead.
+- `references/object-storage.md`: the ownership question, ordering, versions,
+  and what to do when a sign-in is missing.
+
 ## [0.17.1] - 2026-11-29
 
 ### Fixed
