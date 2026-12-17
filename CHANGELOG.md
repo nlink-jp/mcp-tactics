@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-18
+
+### Changed
+
+- `bucket-mcp`: many objects, such as a period of logs, are one call of its new
+  `download_objects`, with the period as a range of keys, instead of one
+  `download_object` per file. The index, the decision table and
+  `references/object-storage.md` say so.
+
 ## [0.18.0] - 2026-12-16
 
 ### Added
